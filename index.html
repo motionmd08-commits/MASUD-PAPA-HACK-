@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MASUD WIN PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; font-family: 'Rajdhani', sans-serif; }
+        #game-frame { width: 100%; height: 100vh; border: none; }
+
+        @keyframes rgb-br {
+            0% { border-color: #ff0000; box-shadow: 0 0 15px #ff0000; }
+            50% { border-color: #00f2ff; box-shadow: 0 0 15px #00f2ff; }
+            100% { border-color: #ff0000; box-shadow: 0 0 15px #ff0000; }
+        }
+
+        #masud-vip {
+            position: absolute; top: 120px; left: 10px;
+            width: 140px; height: 190px; /* ফিক্সড সাইজ */
+            background: rgba(0, 0, 0, 0.96);
+            border: 3px solid #fff; border-radius: 15px;
+            animation: rgb-br 2s infinite linear;
+            z-index: 10000; cursor: move;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 8px; box-sizing: border-box; overflow: hidden; /* লেখা বাইরে যাওয়া বন্ধ করবে */
+        }
+
+        .user-tag { font-family: 'Orbitron'; font-size: 10px; color: #fff; margin-bottom: 5px; }
+
+        .p-ring {
+            width: 35px; height: 35px; border-radius: 50%;
+            border: 1px solid #fff; animation: rgb-br 3s infinite linear;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 5px;
+        }
+        .p-img { width: 31px; height: 31px; border-radius: 50%; object-fit: cover; }
+
+        #login-box input {
+            width: 90%; padding: 5px; background: #000; border: 1px solid #fff;
+            color: #fff; text-align: center; border-radius: 4px; font-size: 11px; margin-bottom: 8px;
+        }
+        .btn-go { width: 80%; padding: 5px; background: #fff; font-weight: 900; border-radius: 4px; cursor: pointer; border: none; font-size: 10px; }
+
+        #hack-area { display: none; width: 100%; height: 100%; text-align: center; }
+        
+        #circle-loader {
+            width: 30px; height: 30px; border: 3px solid rgba(255,255,255,0.1);
+            border-top: 3px solid #fff; border-radius: 50%;
+            animation: rotate 0.7s infinite linear; margin: 20px auto;
+        }
+
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+
+        .sig-res {
+            font-family: 'Orbitron'; font-size: 28px; font-weight: 900;
+            margin: 15px 0; display: none; width: 100%; overflow: hidden;
+            text-shadow: 0 0 15px currentColor;
+        }
+
+        .timer-box { font-size: 16px; color: #fff; font-weight: bold; background: rgba(255,255,255,0.1); width: 100%; padding: 4px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <iframe id="game-frame" src="https://tkclub2.com"></iframe>
+
+    <div id="masud-vip">
+        <div class="user-tag">𝐌𝐀𝐒𝐔𝐃✘𝐏𝐀𝐏𝐀</div>
+        <div class="p-ring"><img src="https://i.supaimg.com/48408f65-6ad9-48b1-ab3a-8a628a7f5069/ec384bcd-2eb1-4898-b3da-87c96fe684ed.jpg" class="p-img"></div>
+
+        <div id="login-box">
+            <input type="password" id="pk" placeholder="PASSWORD">
+            <button class="btn-go" onclick="auth()">ACTIVATE</button>
+        </div>
+
+        <div id="hack-area">
+            <div id="circle-loader"></div>
+            <div id="sig-out" class="sig-res">---</div>
+            <div class="timer-box" id="tm-val">00S</div>
+        </div>
+    </div>
+
+    <script>
+        // Password: Masud
+        const _k = [77, 97, 115, 117, 100]; 
+        const _opt = ["BIG", "SMALL"];
+        let history = [];
+
+        function auth() {
+            const v = document.getElementById('pk').value;
+            const k = String.fromCharCode(..._k);
+            if (v === k) {
+                document.getElementById('login-box').style.display = 'none';
+                document.getElementById('hack-area').style.display = 'block';
+                loop();
+            } else { alert("ACCESS DENIED!"); }
+        }
+
+        function loop() {
+            setInterval(() => {
+                let s = new Date().getSeconds();
+                let r = s < 30 ? 30 - s : 60 - s;
+                document.getElementById('tm-val').innerText = (r < 10 ? "0" + r : r) + "S";
+                if (s === 0 || s === 30) { getSig(); }
+            }, 1000);
+            getSig();
+        }
+
+        function getSig() {
+            const l = document.getElementById('circle-loader');
+            const o = document.getElementById('sig-out');
+            o.style.display = "none";
+            l.style.display = "block";
+
+            setTimeout(() => {
+                l.style.display = "none";
+                
+                // --- Smart Win Logic ---
+                let finalSig;
+                let rnd = Math.random();
+
+                // যদি আগের ৩ বার একই রেজাল্ট আসে, তবে ৪র্থ বার উল্টোটা দেওয়ার চেষ্টা করবে
+                if (history.length >= 3 && history.every(v => v === history[0])) {
+                    finalSig = (history[0] === "BIG") ? "SMALL" : "BIG";
+                } else {
+                    finalSig = (rnd > 0.5) ? "BIG" : "SMALL";
+                }
+
+                history.push(finalSig);
+                if (history.length > 5) history.shift();
+
+                o.innerText = finalSig;
+                o.style.color = (finalSig === "BIG") ? "#00f2ff" : "#ff0055";
+                o.style.display = "block";
+            }, 3000);
+        }
+
+        // Draggable
+        const b = document.getElementById("masud-vip");
+        let act = false, cX, cY, iX, iY, xO = 0, yO = 0;
+        const dS = (e) => {
+            iX = (e.type === "touchstart" ? e.touches[0].clientX : e.clientX) - xO;
+            iY = (e.type === "touchstart" ? e.touches[0].clientY : e.clientY) - yO;
+            if (e.target === b || b.contains(e.target)) act = true;
+        };
+        const dE = () => { iX = cX; iY = cY; act = false; };
+        const dM = (e) => {
+            if (act) {
+                e.preventDefault();
+                cX = (e.type === "touchmove" ? e.touches[0].clientX : e.clientX) - iX;
+                cY = (e.type === "touchmove" ? e.touches[0].clientY : e.clientY) - iY;
+                xO = cX; yO = cY;
+                b.style.transform = `translate3d(${cX}px, ${cY}px, 0)`;
+            }
+        };
+        document.addEventListener("mousedown", dS); document.addEventListener("touchstart", dS);
+        document.addEventListener("mouseup", dE); document.addEventListener("touchend", dE);
+        document.addEventListener("mousemove", dM); document.addEventListener("touchmove", dM, {passive: false});
+    </script>
+</body>
+  </html>
+  
